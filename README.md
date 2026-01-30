@@ -1,3 +1,4 @@
+
 # 🐞 Bug Tracker
 
 ## 📌 Project Description
@@ -62,3 +63,7 @@ https://github.com/Apeksha-Pujari05/bug-tracker
 ## 👩‍💻 Author
 **Apeksha Pujari**  
 BCA Student | Data Analytics Enthusiast
+=======
+# bug-tracker-flask
+A simple bug tracking system built using flask and SQLite 
+>>>>>>> c51cba87c7a82d87af876b6b9b3209152d222906
