@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bug Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Bug Tracker</h1>
+
+   <!-- Bug Form -->
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Bug Title" required>
+    <textarea name="description" placeholder="Bug Description" required></textarea>
+
+    <select name="priority" required>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select>
+
+    <button type="submit">Add Bug</button>
+</form>
+
+   <table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for bug in bugs %}
+    <tr>
+        <td>{{ bug[1] }}</td>
+        <td>{{ bug[2] }}</td>
+        <td>{{ bug[3] }}</td>
+        <td>{{ bug[4] }}</td>
+        <td>
+            {% if bug[4] == 'Open' %}
+            <a href="/update/{{ bug[0] }}/Fixed">Mark Fixed</a>
+            {% else %}
+            <a href="/update/{{ bug[0] }}/Open">Reopen</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
